@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RiseWithSkills by Fatima</title>
+<meta name="description" content="Live digital skills coaching for women, by RiseWithSkills — a TrueLearnix brand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- =====================================================
+     FUNNEL: screening gate -> video 1 -> 2 -> 3 -> form 1
+     ===================================================== -->
+<div id="funnel">
+
+  <!-- SCREEN: screening gate -->
+  <section class="screen active" id="screen-gate">
+    <div class="screen-inner">
+      <div class="eyebrow">RiseWithSkills · by Fatima</div>
+      <h1 id="gate-heading" style="font-size:clamp(28px,5vw,38px); margin-top:8px;"></h1>
+      <p id="gate-subheading" style="color:var(--grey-1); margin-bottom:32px;"></p>
+      <div id="gate-questions"></div>
+      <button id="gate-continue" style="margin-top:32px; width:100%;" disabled>Continue</button>
+    </div>
+  </section>
+
+  <!-- SCREEN: exit (shown if any screening answer is "No") -->
+  <section class="screen" id="screen-exit">
+    <div class="screen-inner" style="text-align:center;">
+      <h1 id="exit-heading" style="font-size:clamp(26px,5vw,34px);"></h1>
+      <p id="exit-body" style="color:var(--grey-1); max-width:480px; margin:16px auto 0;"></p>
+    </div>
+  </section>
+
+  <!-- SCREENS: video steps 1-3 (rendered dynamically by script.js) -->
+  <section class="screen" id="screen-video-1" data-video-index="0"></section>
+  <section class="screen" id="screen-video-2" data-video-index="1"></section>
+  <section class="screen" id="screen-video-3" data-video-index="2"></section>
+
+  <!-- SCREEN: form 1 (early lead capture) -->
+  <section class="screen" id="screen-form1">
+    <div class="screen-inner">
+      <div class="rail" id="form1-rail"></div>
+      <h2 id="form1-heading"></h2>
+      <p id="form1-subheading" style="color:var(--grey-1); margin-bottom:28px;"></p>
+
+      <form id="form1-el" novalidate>
+        <div class="field">
+          <label for="f1-name">Full name</label>
+          <input type="text" id="f1-name" required>
+        </div>
+        <div class="field">
+          <label for="f1-email">Email</label>
+          <input type="email" id="f1-email" required>
+        </div>
+        <div class="field">
+          <label for="f1-whatsapp">WhatsApp number</label>
+          <input type="tel" id="f1-whatsapp" required placeholder="10-digit number">
+        </div>
+        <div class="field" id="f1-country-field">
+          <label for="f1-country">Country</label>
+          <select id="f1-country" required>
+            <option value="">Select your country</option>
+            <option value="India">India</option>
+            <option value="Other">Other</option>
+          </select>
+          <div class="field-error" id="f1-country-error"></div>
+        </div>
+        <button type="submit" style="width:100%; margin-top:8px;">Save my spot</button>
+      </form>
+    </div>
+  </section>
+
+</div>
+
+<!-- =====================================================
+     MAIN SITE: unlocked after Form 1 is submitted
+     ===================================================== -->
+<div id="site">
+
+  <!-- Success stories -->
+  <section class="section" id="section-testimonials">
+    <div class="eyebrow">Real students</div>
+    <h2>Success stories</h2>
+    <p class="section-lead">Women who started exactly where you are right now.</p>
+    <div class="testimonial-grid" id="testimonial-grid"></div>
+  </section>
+
+  <!-- Founder / achievements -->
+  <section class="section" id="section-founder">
+    <div class="eyebrow">Behind RiseWithSkills</div>
+    <h2 id="founder-name-heading"></h2>
+    <div class="founder-wrap">
+      <p id="founder-bio" style="max-width:560px; font-size:18px;"></p>
+      <ul class="founder-achievements" id="founder-achievements"></ul>
+    </div>
+  </section>
+
+  <!-- Packages -->
+  <section class="section" id="section-packages">
+    <div class="eyebrow">Choose your path</div>
+    <h2>Packages</h2>
+    <p class="section-lead">All packages include live classes — not pre-recorded video courses.</p>
+    <div class="package-grid" id="package-grid"></div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="section-faq">
+    <div class="eyebrow">Good to know</div>
+    <h2>Frequently asked questions</h2>
+    <div id="faq-list"></div>
+    <div class="badge-strip" id="faq-badge-strip"></div>
+  </section>
+
+  <!-- Form 2: final qualification -->
+  <section class="section" id="section-form2">
+    <div class="eyebrow">Last step</div>
+    <h2 id="form2-heading"></h2>
+    <p class="section-lead" id="form2-subheading"></p>
+
+    <form id="form2-el" novalidate style="max-width:480px;">
+      <div class="field">
+        <label for="f2-name">Full name</label>
+        <input type="text" id="f2-name" required>
+      </div>
+      <div class="field">
+        <label for="f2-gender">Gender <span style="text-transform:none; font-weight:400;">(Only Female)</span></label>
+        <select id="f2-gender" required>
+          <option value="Female" selected>Female</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f2-package">Package</label>
+        <select id="f2-package" required>
+          <option value="">Select a package</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f2-country">Country</label>
+        <input type="text" id="f2-country" value="India" required>
+      </div>
+      <div class="field">
+        <label for="f2-state">State</label>
+        <input type="text" id="f2-state" required>
+      </div>
+      <div class="field">
+        <label for="f2-city">City</label>
+        <input type="text" id="f2-city" required>
+      </div>
+      <div class="field">
+        <label for="f2-profession">Profession</label>
+        <input type="text" id="f2-profession" required>
+      </div>
+      <button type="submit" style="width:100%;">Submit enrollment details</button>
+    </form>
+    <p id="form2-success" style="display:none; font-weight:600; margin-top:20px;">
+      Thank you — your details have been received. Our team will reach out on WhatsApp shortly.
+    </p>
+  </section>
+
+  <footer>
+    <div class="brand-line" id="footer-brand"></div>
+    <div class="copyright" id="footer-copyright"></div>
+    <div class="badge-strip" id="footer-badge-strip" style="justify-content:center;"></div>
+  </footer>
+</div>
+
+<!-- Sticky FAQ chatbot -->
+<button id="faq-fab" aria-label="Open FAQ chat">?</button>
+<div id="faq-panel">
+  <div id="faq-panel-header">
+    <strong>Quick questions</strong>
+    <button id="faq-panel-close" aria-label="Close">×</button>
+  </div>
+  <div id="faq-log"></div>
+  <div id="faq-input-row">
+    <input type="text" id="faq-input" placeholder="Ask about legitimacy, packages, language…">
+    <button id="faq-send">Send</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
